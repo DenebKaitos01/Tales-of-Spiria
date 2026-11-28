@@ -199,6 +199,10 @@
 				if(M == grabbed)
 					grabbee.unbuckle_mob(M, force = TRUE)
 
+	// A grab still waiting for collection would otherwise keep both mobs from collecting.
+	grabbee = null
+	grabbed = null
+
 /obj/item/grabbing/attack(mob/living/M, mob/living/user, list/modifiers)
 	if(!valid_check() || !istype(M))
 		return FALSE

@@ -246,8 +246,24 @@
 	TEST_ASSERT_NOTNULL(hud.stressies, "Test hud built no stress screen.")
 	qdel(hud)
 	// The GC queue holds the hud for 5 minutes; its screen vars must not pin the screens meanwhile.
-	for(var/varname in list("stressies", "rmb_intent", "bloods", "quad_intents", "cmode_button", "give_intent", "hsover", "mana_over", "cdleft", "cdright", "cdmid", "stamina", "energy", "mana", "hand_slots"))
+	for(var/varname in list("stressies", "rmb_intent", "bloods", "quad_intents", "cmode_button", "give_intent", "hsover", "mana_over", "cdleft", "cdright", "cdmid", "stamina", "energy", "mana", "hand_slots", "interact_heart"))
 		TEST_ASSERT_NULL(hud.vars[varname], "Deleted hud still holds [varname].")
+
+/datum/unit_test/live_runtime_deleted_grab_releases_mobs
+#ifdef FOCUS_LIVE_RUNTIME_REGRESSIONS
+	focus = TRUE
+#endif
+
+/datum/unit_test/live_runtime_deleted_grab_releases_mobs/Run()
+	var/mob/living/carbon/human/grabber = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human)
+	grabber.start_pulling(victim, suppress_message = TRUE)
+	var/obj/item/grabbing/grab = locate(/obj/item/grabbing) in grabber.held_items
+	TEST_ASSERT_NOTNULL(grab, "Test grabber holds no grab.")
+	qdel(grab)
+	// The grab can wait in the GC queue past the mobs' own checks; its vars must not pin them meanwhile.
+	TEST_ASSERT_NULL(grab.grabbee, "Deleted grab still holds its grabber.")
+	TEST_ASSERT_NULL(grab.grabbed, "Deleted grab still holds the grabbed mob.")
 
 /datum/unit_test/live_runtime_image_census_counts_holders
 #ifdef FOCUS_LIVE_RUNTIME_REGRESSIONS
