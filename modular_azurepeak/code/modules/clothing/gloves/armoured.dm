@@ -218,7 +218,7 @@
 	sleeved = 'modular_azurepeak/icons/clothing/onmob/gloves.dmi'
 	icon_state = "bsknuckle"
 	max_integrity = 200
-	unarmed_bonus = 12
+	unarmed_bonus = 1.2
 	smeltresult = /obj/item/ingot/blacksteel
 
 /obj/item/clothing/gloves/plate/dwarven

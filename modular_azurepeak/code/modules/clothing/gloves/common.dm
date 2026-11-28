@@ -148,7 +148,7 @@
 	max_integrity = ARMOR_INT_SIDE_LEATHER
 	anvilrepair = /datum/attribute/skill/craft/weapon_repair
 	smeltresult = /obj/item/ingot/steel
-	unarmed_bonus = 8
+	unarmed_bonus = 1.2
 	ported_clothing = TRUE
 	var/wielded = FALSE
 
@@ -171,7 +171,7 @@
 	mob_overlay_icon = 'modular_azurepeak/icons/clothing/onmob/gloves.dmi'
 	sleeved = 'modular_azurepeak/icons/clothing/onmob/gloves.dmi'
 	icon_state = "aknuckle"
-	unarmed_bonus = 6
+	unarmed_bonus = 1.2
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/gloves/knuckles/bronze
@@ -191,7 +191,7 @@
 	sleeved = 'modular_azurepeak/icons/clothing/onmob/gloves.dmi'
 	icon_state = "aknuckle"
 	max_integrity = 50
-	unarmed_bonus = 4
+	unarmed_bonus = 1.2
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/gloves/knuckles/eora
@@ -202,7 +202,7 @@
 	sleeved = 'modular_azurepeak/icons/clothing/onmob/gloves.dmi'
 	icon_state = "eoraknuckle"
 	max_integrity = 150
-	unarmed_bonus = 10
+	unarmed_bonus = 1.2
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/gloves/knuckles/iron
@@ -217,7 +217,7 @@
 	max_integrity = ARMOR_INT_SIDE_LEATHER -50
 	anvilrepair = /datum/attribute/skill/craft/weapon_repair
 	smeltresult = /obj/item/ingot/iron
-	unarmed_bonus = 7
+	unarmed_bonus = 1.2
 
 /obj/item/clothing/gloves/knuckles/silver
 	name = "silver knuckles"

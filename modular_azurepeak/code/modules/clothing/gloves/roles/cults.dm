@@ -8,7 +8,7 @@
 	color = "#5f1414"
 	max_integrity = 500
 	anvilrepair = /datum/attribute/skill/craft/engineering
-	unarmed_bonus = 8
+	unarmed_bonus = 1.2
 	dyeable = TRUE
 	misc_flags = CRAFTING_TEST_EXCLUDE
 

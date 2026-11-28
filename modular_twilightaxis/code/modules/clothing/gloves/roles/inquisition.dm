@@ -28,5 +28,5 @@
 	mob_overlay_icon = 'modular_twilightaxis/icons/clothing/onmob/gloves.dmi'
 	sleeved = 'modular_twilightaxis/icons/clothing/onmob/gloves.dmi'
 	icon_state = "psyknuckle"
-	unarmed_bonus = 10
+	unarmed_bonus = 1.2
 	misc_flags = CRAFTING_TEST_EXCLUDE
