@@ -474,6 +474,8 @@
 /obj/structure/bath/barrel
 	name = "barrel bath"
 	icon_state = "bath_barrel"
+	west_occupant_x_offset = 0
+	east_occupant_x_offset = 0
 	north_empty_mask_y_offset = -2
 	south_empty_mask_y_offset = -2
 	east_west_empty_mask_y_offset = -2
