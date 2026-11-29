@@ -79,7 +79,26 @@
 		wash_occupant(user)
 	return TRUE
 
+/obj/structure/bath/proc/catch_splash(obj/item/reagent_containers/container, mob/living/user)
+	if(!container.reagents?.total_volume)
+		to_chat(user, span_warning("[container] is empty!"))
+		return ITEM_INTERACT_BLOCKING
+	if(!reagents || reagents.holder_full())
+		to_chat(user, span_warning("[src] is full."))
+		return ITEM_INTERACT_BLOCKING
+
+	user.changeNext_move(CLICK_CD_MELEE)
+	container.reagents.trans_to(src, container.reagents.total_volume, transfered_by = user)
+	user.visible_message(span_notice("[user] splashes the contents of [container] into [src]."))
+	playsound(src, pick('sound/foley/water_land1.ogg', 'sound/foley/water_land2.ogg', 'sound/foley/water_land3.ogg'), 25, TRUE)
+	return ITEM_INTERACT_SUCCESS
+
 /obj/structure/bath/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(user.used_intent?.type == INTENT_SPLASH && isreagentcontainer(tool))
+		var/obj/item/reagent_containers/container = tool
+		if(container.spillable && container.is_open_container())
+			return catch_splash(container, user)
+
 	if(user.cmode || !istype(tool, /obj/item/clothing) || is_type_in_list(user.used_intent, list(INTENT_SOAK, INTENT_WRING)))
 		return ..()
 
