@@ -242,36 +242,6 @@
 			entrant.Move(destination, get_dir(start, destination))
 	LAZYREMOVE(entry_attempts, entrant)
 
-/obj/structure/bath/MouseDrop_T(atom/movable/dropping, mob/living/user)
-	if(!isliving(dropping) || dropping == user || !isliving(user))
-		return ..()
-	var/mob/living/target = dropping
-	if(user.pulling != target)
-		to_chat(user, span_warning("I need to hold on to [target] to drag [target.p_them()] in."))
-		return TRUE
-	drag_into_bath(target, user)
-	return TRUE
-
-/obj/structure/bath/proc/drag_into_bath(mob/living/target, mob/living/user)
-	if(!can_drag_into_bath(target, user))
-		return
-	user.visible_message(span_warning("[user] starts to drag [target] into [src]."), span_warning("I start to drag [target] into [src]."))
-	if(!do_after(user, drag_in_delay, target) || !can_drag_into_bath(target, user))
-		return
-	user.visible_message(span_notice("[user] drags [target] into [src]."), span_notice("I drag [target] into [src]."))
-	target.forceMove(loc)
-
-/obj/structure/bath/proc/can_drag_into_bath(mob/living/target, mob/living/user)
-	if(QDELETED(src) || QDELETED(target) || QDELETED(user) || user.pulling != target)
-		return FALSE
-	if(user.incapacitated() || user.body_position == LYING_DOWN)
-		return FALSE
-	if(!isturf(loc) || !isturf(target.loc) || target.loc == loc || !Adjacent(user) || !target.Adjacent(src))
-		return FALSE
-	if(target.buckled || target.has_buckled_mobs())
-		return FALSE
-	return TRUE
-
 /obj/structure/bath/proc/has_occupants()
 	return isturf(loc) && (locate(/mob/living) in loc)
 
@@ -280,7 +250,7 @@
 
 /obj/structure/bath/Move(atom/newloc, direct, glide_size_override = 0, update_dir = TRUE)
 	if(newloc != loc)
-		if(has_occupants() || (isturf(newloc) && (locate(/mob/living/carbon/human) in newloc)))
+		if(has_occupants() || (isturf(newloc) && (locate(/mob/living) in newloc)))
 			return FALSE
 	return ..()
 
