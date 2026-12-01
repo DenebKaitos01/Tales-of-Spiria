@@ -302,17 +302,35 @@
 // gets the new bath's appearance before the old bath removes its own.
 /obj/structure/bath/proc/add_occupant_appearance(mob/living/occupant)
 	RegisterSignal(occupant, COMSIG_MOVABLE_MOVED, PROC_REF(on_occupant_moved), override = TRUE)
+	if(iscarbon(occupant))
+		var/mob/living/carbon/bather = occupant
+		RegisterSignal(bather, COMSIG_LIVING_POST_UPDATE_TRANSFORM, PROC_REF(on_bather_transform))
+		RegisterSignal(bather, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(update_occupant_offset))
+		rotate_bather(bather, -bather.lying_prev)
 	update_occupant_offset(occupant)
 	update_immersion_mask(occupant)
 	if(!reagent_touch_timer)
 		reagent_touch_timer = addtimer(CALLBACK(src, PROC_REF(apply_reagent_touch_to_occupants)), reagent_touch_interval, TIMER_STOPPABLE | TIMER_LOOP)
 
 /obj/structure/bath/proc/remove_occupant_appearance(mob/living/occupant)
-	UnregisterSignal(occupant, COMSIG_MOVABLE_MOVED)
+	UnregisterSignal(occupant, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_POST_UPDATE_TRANSFORM, COMSIG_LIVING_SET_BODY_POSITION))
 	if(QDELETED(occupant))
 		return
+	if(iscarbon(occupant))
+		var/mob/living/carbon/bather = occupant
+		rotate_bather(bather, bather.lying_prev)
 	occupant.reset_offsets(REF(src))
 	occupant.remove_filter("[BATH_IMMERSION_MASK]-[REF(src)]")
+
+/// The mob has applied the new rotation but has yet to update lying_prev.
+/obj/structure/bath/proc/on_bather_transform(mob/living/carbon/bather, resize, lying_angle)
+	SIGNAL_HANDLER
+	if(bather.loc == occupant_turf)
+		rotate_bather(bather, bather.lying_prev - lying_angle)
+
+/obj/structure/bath/proc/rotate_bather(mob/living/carbon/bather, angle)
+	if(angle && bather.rotate_on_lying)
+		bather.transform = bather.transform.Turn(angle)
 
 // Reagent contact
 
@@ -376,6 +394,10 @@
 		update_appearance(UPDATE_OVERLAYS)
 
 /obj/structure/bath/proc/update_occupant_offset(mob/living/occupant)
+	SIGNAL_HANDLER
+	if(occupant.loc != occupant_turf)
+		return
+
 	var/x_offset = 0
 	var/y_offset = 0
 	switch(dir)
@@ -385,6 +407,8 @@
 			x_offset = west_occupant_x_offset
 		if(EAST)
 			x_offset = east_occupant_x_offset
+	if(iscarbon(occupant) && occupant.body_position == LYING_DOWN)
+		y_offset -= PIXEL_Y_OFFSET_LYING
 	occupant.set_mob_offsets(REF(src), _x = x_offset, _y = y_offset)
 
 /obj/structure/bath/setDir(newdir)
